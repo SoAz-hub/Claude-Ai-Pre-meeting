@@ -1,14 +1,19 @@
 import { ArrowRight, Clock, ListChecks, ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { TOTAL_QUESTIONS } from "@/lib/questions";
 
 export function IntroScreen({ onStart, hasDraft }: { onStart: () => void; hasDraft: boolean }) {
   return (
     <div className="mx-auto w-full max-w-2xl text-center">
-      <p className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand shadow-sm animate-fade-up">
-        <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-        Claude Smart Circle
-      </p>
+      <Image
+        src="/logo.png"
+        alt="Claude Smart Circle — AI Learning & Sharing Community"
+        width={144}
+        height={144}
+        priority
+        className="mx-auto size-28 rounded-full shadow-xl shadow-navy/25 ring-4 ring-white animate-pop sm:size-36"
+      />
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-navy sm:text-5xl md:text-6xl animate-fade-up [animation-delay:80ms]">
         Jom Berkenalan!
       </h1>

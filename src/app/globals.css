@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-navy: #101b35;
+  --color-navy-800: #1a2747;
+  --color-navy-700: #283a63;
+  --color-brand: #3769b5;
+  --color-brand-600: #2d5a9e;
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #dce7f6;
+  --color-canvas: #f8fafc;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-left: slide-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @keyframes slide-in-left { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-canvas); color: var(--color-navy); }
+
+/* success check-mark draw */
+.check-circle { stroke-dasharray: 166; stroke-dashoffset: 166; animation: draw 0.7s cubic-bezier(0.65, 0, 0.45, 1) 0.1s forwards; }
+.check-mark { stroke-dasharray: 48; stroke-dashoffset: 48; animation: draw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 27 53 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 27 53 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .check-circle, .check-mark { stroke-dashoffset: 0; }
 }

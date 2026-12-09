@@ -158,7 +158,7 @@ export function Dashboard() {
 
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">Penerokaan Pra-Kelas</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">Claude Smart Circle</h1>
             <p className="mt-1 text-sm text-slate-500">Analisis peserta untuk sesi Claude AI bersama Claude Smart Circle.</p>
           </div>
         </div>

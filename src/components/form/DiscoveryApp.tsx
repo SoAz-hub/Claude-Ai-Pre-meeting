@@ -120,7 +120,7 @@ export function DiscoveryApp() {
       </main>
 
       <footer className="relative z-10 pb-6 text-center text-xs text-slate-400">
-        Claude Smart Circle · Penerokaan Pra-Kelas Claude AI
+        Claude Smart Circle
       </footer>
     </div>
   );

@@ -7,7 +7,7 @@ export function IntroScreen({ onStart, hasDraft }: { onStart: () => void; hasDra
     <div className="mx-auto w-full max-w-2xl text-center">
       <p className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand shadow-sm animate-fade-up">
         <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-        Claude AI – Penerokaan Pra-Kelas
+        Claude Smart Circle
       </p>
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-navy sm:text-5xl md:text-6xl animate-fade-up [animation-delay:80ms]">
         Jom Berkenalan!

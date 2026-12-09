@@ -1,4 +1,4 @@
--- Claude AI – Pre-Class Discovery: schema, security and admin access.
+-- Claude Smart Circle: schema, security and admin access.
 -- Run in the Supabase SQL editor (or `supabase db push`).
 
 -- ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-# Claude AI – Pre-Class Discovery
+# Claude Smart Circle
 
 A multi-step intake form that participants fill in before a Claude AI learning session, plus a protected admin dashboard for the instructors.
 

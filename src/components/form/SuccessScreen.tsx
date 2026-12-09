@@ -16,7 +16,7 @@ export function SuccessScreen({ name, demo, onReset }: { name?: string; demo?: b
       </p>
       <div className="mt-8 inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-medium text-navy shadow-sm animate-fade-up [animation-delay:700ms]">
         <CalendarCheck className="size-5 text-brand" aria-hidden />
-        Jumpa anda di sesi pembelajaran Claude AI!
+        Jumpa anda di sesi pembelajaran Claude AI bersama Claude Smart Circle!
       </div>
       {demo && (
         <p className="mt-6 text-xs text-amber-700 animate-fade-in">

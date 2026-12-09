@@ -16,14 +16,14 @@ export function ParticipantTable({ rows, onSelect }: { rows: Participant[]; onSe
     <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
       <header className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
         <div>
-          <h3 className="text-[15px] font-semibold text-navy">Participants</h3>
-          <p className="text-xs text-slate-500">Newest first · click a row to view the full response</p>
+          <h3 className="text-[15px] font-semibold text-navy">Senarai Peserta</h3>
+          <p className="text-xs text-slate-500">Terkini dahulu · klik satu baris untuk melihat jawapan penuh</p>
         </div>
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-600">{rows.length}</span>
       </header>
 
       {rows.length === 0 ? (
-        <p className="px-6 py-14 text-center text-sm text-slate-400">No participants match the current filters.</p>
+        <p className="px-6 py-14 text-center text-sm text-slate-400">Tiada peserta yang sepadan dengan penapis semasa.</p>
       ) : (
         <>
           {/* Desktop table */}
@@ -31,12 +31,12 @@ export function ParticipantTable({ rows, onSelect }: { rows: Participant[]; onSe
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="px-6 py-3 font-medium">Name</th>
-                  <th className="px-4 py-3 font-medium">Occupation</th>
-                  <th className="px-4 py-3 font-medium">Claude experience</th>
-                  <th className="px-4 py-3 font-medium">AI usage</th>
-                  <th className="px-4 py-3 font-medium">Submitted</th>
-                  <th className="w-10 px-4 py-3"><span className="sr-only">Open</span></th>
+                  <th className="px-6 py-3 font-medium">Nama</th>
+                  <th className="px-4 py-3 font-medium">Pekerjaan</th>
+                  <th className="px-4 py-3 font-medium">Pengalaman Claude</th>
+                  <th className="px-4 py-3 font-medium">Penggunaan AI</th>
+                  <th className="px-4 py-3 font-medium">Dihantar</th>
+                  <th className="w-10 px-4 py-3"><span className="sr-only">Buka</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -81,12 +81,12 @@ export function ParticipantTable({ rows, onSelect }: { rows: Participant[]; onSe
           {pages > 1 && (
             <footer className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs text-slate-500 sm:px-6">
               <span className="tabular-nums">
-                {current * PAGE_SIZE + 1}–{Math.min(rows.length, (current + 1) * PAGE_SIZE)} of {rows.length}
+                {current * PAGE_SIZE + 1}–{Math.min(rows.length, (current + 1) * PAGE_SIZE)} daripada {rows.length}
               </span>
               <div className="flex gap-1">
-                <button onClick={() => setPage(current - 1)} disabled={current === 0} aria-label="Previous page" className="rounded-lg p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"><ChevronLeft className="size-4" /></button>
+                <button onClick={() => setPage(current - 1)} disabled={current === 0} aria-label="Halaman sebelumnya" className="rounded-lg p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"><ChevronLeft className="size-4" /></button>
                 <span className="px-2 py-1.5 tabular-nums">{current + 1} / {pages}</span>
-                <button onClick={() => setPage(current + 1)} disabled={current >= pages - 1} aria-label="Next page" className="rounded-lg p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"><ChevronRight className="size-4" /></button>
+                <button onClick={() => setPage(current + 1)} disabled={current >= pages - 1} aria-label="Halaman seterusnya" className="rounded-lg p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"><ChevronRight className="size-4" /></button>
               </div>
             </footer>
           )}

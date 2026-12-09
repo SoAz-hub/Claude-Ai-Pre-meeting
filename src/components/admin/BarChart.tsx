@@ -16,15 +16,15 @@ export function BarChart({
       <header className="mb-5">
         <h3 className="text-[15px] font-semibold text-navy">{title}</h3>
         <p className="mt-0.5 text-xs text-slate-500">
-          {subtitle ?? (multi ? "Multiple answers allowed · % of respondents" : "% of respondents")}
+          {subtitle ?? (multi ? "Boleh pilih lebih daripada satu · % responden" : "% responden")}
         </p>
       </header>
       {total === 0 ? (
-        <p className="py-8 text-center text-sm text-slate-400">No responses yet.</p>
+        <p className="py-8 text-center text-sm text-slate-400">Belum ada jawapan.</p>
       ) : (
         <ul className="space-y-3">
           {rows.map((d) => (
-            <li key={d.label} className="group" title={`${d.label}: ${d.count} of ${total} (${d.pct.toFixed(1)}%)`}>
+            <li key={d.label} className="group" title={`${d.label}: ${d.count} daripada ${total} (${d.pct.toFixed(1)}%)`}>
               <div className="mb-1 flex items-baseline justify-between gap-3 text-[13px]">
                 <span className="truncate text-slate-700 group-hover:text-navy">{d.label}</span>
                 <span className="shrink-0 tabular-nums text-slate-500">

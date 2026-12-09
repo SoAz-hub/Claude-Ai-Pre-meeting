@@ -33,5 +33,5 @@ export function displaySource(p: Participant) {
 }
 
 export function formatDateTime(iso: string) {
-  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("ms-MY", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 }

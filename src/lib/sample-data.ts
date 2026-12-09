@@ -11,16 +11,16 @@ function rng(seed: number) {
 
 const NAMES = ["Aisyah", "Budi", "Citra", "Dimas", "Eka", "Farah", "Gilang", "Hana", "Irfan", "Jihan", "Kevin", "Laila", "Malik", "Nadia", "Omar", "Putri", "Rizky", "Sari", "Taufik", "Umi", "Vina", "Wahyu", "Yusuf", "Zahra", "Adit", "Bella", "Cahya", "Dewi", "Fajar", "Gita", "Hadi", "Indah", "Joko", "Kirana", "Lutfi", "Maya", "Nanda", "Oki", "Rani", "Sinta", "Tomi", "Wulan"];
 const GOALS = [
-  "I want to build my own website using Claude Code.",
-  "Use Claude to speed up writing reports and emails at work.",
-  "Create content for my small business social media.",
-  "Learn to automate repetitive spreadsheet tasks.",
-  "Prepare better teaching materials for my students.",
-  "Build a simple AI chatbot for my online shop.",
-  "Understand prompting well enough to get reliable answers.",
-  "Get a job in tech by learning to code with AI.",
+  "Saya ingin membina laman web sendiri menggunakan Claude Code.",
+  "Guna Claude untuk mempercepatkan penulisan laporan dan e-mel di tempat kerja.",
+  "Menghasilkan kandungan media sosial untuk perniagaan kecil saya.",
+  "Belajar mengautomasikan kerja spreadsheet yang berulang.",
+  "Menyediakan bahan pengajaran yang lebih baik untuk pelajar saya.",
+  "Membina chatbot AI ringkas untuk kedai dalam talian saya.",
+  "Memahami prompting dengan baik supaya mendapat jawapan yang tepat.",
+  "Mendapat kerja dalam bidang teknologi dengan belajar coding bersama AI.",
 ];
-const EXTRA = ["How do Claude Projects work?", "Please cover Claude Code setup on Windows.", "", "", "Tips for long documents.", ""];
+const EXTRA = ["Bagaimana Claude Projects berfungsi?", "Tolong terangkan cara setup Claude Code di Windows.", "", "", "Tips untuk dokumen panjang.", ""];
 
 export function generateSampleParticipants(count = 46): Participant[] {
   const r = rng(42);
@@ -44,7 +44,7 @@ export function generateSampleParticipants(count = 46): Participant[] {
       discovery_source_other: discovery === OTHER ? "LinkedIn" : null,
       claude_experience: pick(EXPERIENCE_LEVELS, 1.3),
       ai_tools_used: tools,
-      ai_usage_frequency: tools[0] === NEVER_USED_AI ? "Never" : pick(USAGE_FREQUENCIES.slice(0, 4), 1.2),
+      ai_usage_frequency: tools[0] === NEVER_USED_AI ? USAGE_FREQUENCIES[4] : pick(USAGE_FREQUENCIES.slice(0, 4), 1.2),
       learning_purposes: purposes,
       learning_purposes_other: null,
       learning_goal: pick(GOALS),

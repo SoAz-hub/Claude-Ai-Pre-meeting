@@ -57,6 +57,7 @@ export const DISCOVERY_SOURCES = [
   "TikTok",
   "Facebook",
   "Instagram",
+  "Threads",
   "YouTube",
   "Telegram / WhatsApp",
   "Rakan / Kenalan",

@@ -18,25 +18,25 @@ export function LoginForm() {
     e.preventDefault();
     setError(null);
     if (!isSupabaseConfigured) { router.push("/admin"); return; }
-    if (!email.trim() || !password) { setError("Please enter your email and password."); return; }
+    if (!email.trim() || !password) { setError("Sila masukkan e-mel dan kata laluan anda."); return; }
     setLoading(true);
     try {
       const supabase = getBrowserSupabase();
       const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (authError) {
-        setError(authError.message === "Invalid login credentials" ? "Incorrect email or password." : authError.message);
+        setError(authError.message === "Invalid login credentials" ? "E-mel atau kata laluan salah." : authError.message);
         return;
       }
       const { data: isAdmin, error: rpcError } = await supabase.rpc("is_admin");
       if (rpcError || !isAdmin) {
         await supabase.auth.signOut();
-        setError(rpcError ? "Couldn't verify admin access. Has the database migration been run?" : "This account doesn't have admin access.");
+        setError(rpcError ? "Akses admin tidak dapat disahkan. Sila cuba lagi." : "Akaun ini tidak mempunyai akses admin.");
         return;
       }
       router.replace("/admin");
       router.refresh();
     } catch {
-      setError("Network error. Please try again.");
+      setError("Ralat rangkaian. Sila cuba lagi.");
     } finally {
       setLoading(false);
     }
@@ -51,20 +51,20 @@ export function LoginForm() {
         <Logo className="justify-center" />
         <form onSubmit={submit} noValidate className="mt-8 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xl shadow-navy/5">
           <span className="grid size-11 place-items-center rounded-xl bg-navy text-white"><Lock className="size-5" /></span>
-          <h1 className="mt-4 text-xl font-bold text-navy">Admin sign in</h1>
-          <p className="mt-1 text-sm text-slate-500">Access participant responses and insights.</p>
+          <h1 className="mt-4 text-xl font-bold text-navy">Log masuk admin</h1>
+          <p className="mt-1 text-sm text-slate-500">Akses jawapan dan analisis peserta.</p>
 
           {!isSupabaseConfigured && (
-            <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2.5 text-xs text-amber-800">Demo mode — Supabase isn&apos;t configured. Continue to view sample data.</p>
+            <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2.5 text-xs text-amber-800">Mod demo — Supabase belum dikonfigurasi. Teruskan untuk melihat data contoh.</p>
           )}
 
           <div className="mt-6 space-y-4">
             <label className="block text-sm font-medium text-navy">
-              Email
-              <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} placeholder="you@example.com" disabled={!isSupabaseConfigured} />
+              E-mel
+              <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} placeholder="anda@contoh.com" disabled={!isSupabaseConfigured} />
             </label>
             <label className="block text-sm font-medium text-navy">
-              Password
+              Kata laluan
               <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} placeholder="••••••••" disabled={!isSupabaseConfigured} />
             </label>
           </div>
@@ -76,10 +76,10 @@ export function LoginForm() {
           )}
 
           <Button type="submit" loading={loading} className="mt-6 w-full py-3.5">
-            {isSupabaseConfigured ? (loading ? "Signing in…" : "Sign in") : "Continue to demo dashboard"}
+            {isSupabaseConfigured ? (loading ? "Sedang log masuk…" : "Log masuk") : "Teruskan ke dashboard demo"}
           </Button>
         </form>
-        <p className="mt-6 text-center text-xs text-slate-400">Restricted area · authorized organizers only</p>
+        <p className="mt-6 text-center text-xs text-slate-400">Kawasan terhad · penganjur yang dibenarkan sahaja</p>
       </div>
     </div>
   );

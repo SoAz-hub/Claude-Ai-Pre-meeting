@@ -17,16 +17,16 @@ export function ResponseDrawer({ participant: p, onClose }: { participant: Parti
 
   if (!p) return null;
   const items: [string, string | string[] | null][] = [
-    ["Q2 · Occupation", displayOccupation(p)],
-    ["Q3 · Heard about Claude via", displaySource(p)],
-    ["Q4 · Claude familiarity", p.claude_experience],
-    ["Q5 · AI tools used", p.ai_tools_used],
-    ["Q6 · AI usage frequency", p.ai_usage_frequency],
-    ["Q7 · Why learn Claude", p.learning_purposes_other ? [...p.learning_purposes, `Other detail: ${p.learning_purposes_other}`] : p.learning_purposes],
-    ["Q8 · Main goal", p.learning_goal],
-    ["Q9 · Biggest challenge", p.current_challenge],
-    ["Q10 · Hopes to gain", p.class_expectations],
-    ["Q11 · Topics for instructor", p.additional_questions],
+    ["S2 · Pekerjaan", displayOccupation(p)],
+    ["S3 · Mengetahui Claude melalui", displaySource(p)],
+    ["S4 · Tahap kebiasaan dengan Claude", p.claude_experience],
+    ["S5 · Alat AI yang pernah digunakan", p.ai_tools_used],
+    ["S6 · Kekerapan menggunakan AI", p.ai_usage_frequency],
+    ["S7 · Sebab belajar Claude", p.learning_purposes_other ? [...p.learning_purposes, `Butiran lain-lain: ${p.learning_purposes_other}`] : p.learning_purposes],
+    ["S8 · Matlamat utama", p.learning_goal],
+    ["S9 · Cabaran terbesar", p.current_challenge],
+    ["S10 · Harapan daripada kelas", p.class_expectations],
+    ["S11 · Topik untuk tenaga pengajar", p.additional_questions],
   ];
 
   return (
@@ -35,11 +35,11 @@ export function ResponseDrawer({ participant: p, onClose }: { participant: Parti
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-lg flex-col bg-white shadow-2xl animate-slide-in-right">
         <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5">
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wider text-brand">Individual response</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-brand">Jawapan individu</p>
             <h2 id="drawer-title" className="mt-1 truncate text-xl font-bold text-navy">{p.nickname}</h2>
-            <p className="mt-0.5 text-xs text-slate-500">Submitted {formatDateTime(p.submitted_at)}</p>
+            <p className="mt-0.5 text-xs text-slate-500">Dihantar {formatDateTime(p.submitted_at)}</p>
           </div>
-          <button ref={closeRef} onClick={onClose} aria-label="Close" className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+          <button ref={closeRef} onClick={onClose} aria-label="Tutup" className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
             <X className="size-5" />
           </button>
         </header>
@@ -55,7 +55,7 @@ export function ResponseDrawer({ participant: p, onClose }: { participant: Parti
                 ) : value ? (
                   <p className="whitespace-pre-wrap break-words">{value}</p>
                 ) : (
-                  <p className="italic text-slate-400">No answer</p>
+                  <p className="italic text-slate-400">Tiada jawapan</p>
                 )}
               </dd>
             </div>

@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Claude AI – Penerokaan Pra-Kelas",
+  title: "Claude AI – Penerokaan Pra-Kelas | Claude Smart Circle",
   description: "Kongsi sedikit tentang diri anda sebelum sesi pembelajaran Claude AI supaya kami dapat menyesuaikannya untuk anda.",
   robots: { index: false, follow: false },
 };

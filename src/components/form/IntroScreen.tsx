@@ -29,7 +29,7 @@ export function IntroScreen({ onStart, hasDraft }: { onStart: () => void; hasDra
         </Button>
         <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-slate-500">
           <ShieldCheck className="size-3.5" aria-hidden />
-          Jawapan anda adalah sulit dan hanya dilihat oleh tenaga pengajar.
+          Jawapan anda adalah sulit dan hanya dilihat oleh tenaga pengajar Claude Smart Circle.
         </p>
       </div>
     </div>

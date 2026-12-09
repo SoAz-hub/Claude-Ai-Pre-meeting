@@ -68,7 +68,7 @@ export function Dashboard() {
       const rows = await fetchAll();
       setState({ status: "ready", rows, email: user.email ?? "", demo: false, loadedAt: Date.now() });
     } catch (e) {
-      setState({ status: "error", message: e instanceof Error ? e.message : "Unknown error" });
+      setState({ status: "error", message: e instanceof Error ? e.message : "Ralat tidak diketahui" });
     }
   }, [router]);
 
@@ -95,13 +95,13 @@ export function Dashboard() {
       (!q || p.nickname.toLowerCase().includes(q) || p.learning_goal.toLowerCase().includes(q)));
   }, [allRows, occupation, experience, query]);
 
-  if (state.status === "loading") return <FullScreen><Spinner label="Loading dashboard…" /></FullScreen>;
+  if (state.status === "loading") return <FullScreen><Spinner label="Memuatkan dashboard…" /></FullScreen>;
   if (state.status === "error") {
     return (
       <FullScreen>
-        <Notice icon={<AlertCircle className="size-6" />} title="Couldn't load responses" body={state.message}>
-          <Button onClick={refresh} loading={refreshing}><RefreshCw className="size-4" /> Try again</Button>
-          <Button variant="secondary" onClick={signOut}>Sign out</Button>
+        <Notice icon={<AlertCircle className="size-6" />} title="Jawapan tidak dapat dimuatkan" body={state.message}>
+          <Button onClick={refresh} loading={refreshing}><RefreshCw className="size-4" /> Cuba lagi</Button>
+          <Button variant="secondary" onClick={signOut}>Log keluar</Button>
         </Notice>
       </FullScreen>
     );
@@ -109,9 +109,9 @@ export function Dashboard() {
   if (state.status === "forbidden") {
     return (
       <FullScreen>
-        <Notice icon={<ShieldAlert className="size-6" />} title="Admin access required"
-          body={`${state.email} is signed in but isn't listed as an administrator. Ask the project owner to add your account to the admins table.`}>
-          <Button variant="secondary" onClick={signOut}><LogOut className="size-4" /> Sign out</Button>
+        <Notice icon={<ShieldAlert className="size-6" />} title="Akses admin diperlukan"
+          body={`${state.email} telah log masuk tetapi tidak disenaraikan sebagai admin. Minta pemilik projek menambah akaun anda ke jadual admins.`}>
+          <Button variant="secondary" onClick={signOut}><LogOut className="size-4" /> Log keluar</Button>
         </Notice>
       </FullScreen>
     );
@@ -133,16 +133,16 @@ export function Dashboard() {
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <span className="hidden text-xs text-slate-500 lg:inline">{state.email}</span>
-            <Button variant="ghost" onClick={refresh} loading={refreshing} className="px-3 py-2" aria-label="Refresh">
-              {!refreshing && <RefreshCw className="size-4" />}<span className="hidden sm:inline">Refresh</span>
+            <Button variant="ghost" onClick={refresh} loading={refreshing} className="px-3 py-2" aria-label="Muat semula">
+              {!refreshing && <RefreshCw className="size-4" />}<span className="hidden sm:inline">Muat semula</span>
             </Button>
             <ExportMenu
               disabled={total === 0}
-              onCSV={() => download(toCSV(filtered), `participants-${today()}.csv`, "text/csv;charset=utf-8")}
-              onXLSX={() => download(toXLSX(filtered) as BlobPart, `participants-${today()}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
+              onCSV={() => download(toCSV(filtered), `peserta-${today()}.csv`, "text/csv;charset=utf-8")}
+              onXLSX={() => download(toXLSX(filtered) as BlobPart, `peserta-${today()}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
             />
-            <Button variant="ghost" onClick={signOut} className="px-3 py-2" aria-label="Sign out">
-              <LogOut className="size-4" /><span className="hidden sm:inline">Sign out</span>
+            <Button variant="ghost" onClick={signOut} className="px-3 py-2" aria-label="Log keluar">
+              <LogOut className="size-4" /><span className="hidden sm:inline">Log keluar</span>
             </Button>
           </div>
         </div>
@@ -152,57 +152,57 @@ export function Dashboard() {
         {state.demo && (
           <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             <Sparkles className="mt-0.5 size-4 shrink-0" />
-            <p><span className="font-semibold">Demo mode.</span> Supabase isn&apos;t configured, so this dashboard shows generated sample data. Add your keys to <code className="rounded bg-amber-100 px-1">.env.local</code> to see real responses.</p>
+            <p><span className="font-semibold">Mod demo.</span> Supabase belum dikonfigurasi, jadi dashboard ini memaparkan data contoh. Masukkan kunci anda dalam <code className="rounded bg-amber-100 px-1">.env.local</code> untuk melihat jawapan sebenar.</p>
           </div>
         )}
 
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">Pre-Class Discovery</h1>
-            <p className="mt-1 text-sm text-slate-500">Participant insights for the upcoming Claude AI session.</p>
+            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">Penerokaan Pra-Kelas</h1>
+            <p className="mt-1 text-sm text-slate-500">Analisis peserta untuk sesi Claude AI bersama Claude Smart Circle.</p>
           </div>
         </div>
 
         {/* Filters */}
         <div className="flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm sm:flex-row sm:items-center">
           <label className="relative flex-1">
-            <span className="sr-only">Search</span>
+            <span className="sr-only">Cari</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name or goal…"
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari nama atau matlamat…"
               className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2.5 pl-9 pr-3 text-sm text-navy placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15" />
           </label>
-          <Select label="Occupation" value={occupation} onChange={setOccupation} options={OCCUPATIONS} />
-          <Select label="Claude experience" value={experience} onChange={setExperience} options={EXPERIENCE_LEVELS} />
+          <Select label="Pekerjaan" value={occupation} onChange={setOccupation} options={OCCUPATIONS} />
+          <Select label="Pengalaman Claude" value={experience} onChange={setExperience} options={EXPERIENCE_LEVELS} />
           {filtersActive && (
             <button onClick={() => { setOccupation(""); setExperience(""); setQuery(""); }}
               className="inline-flex items-center justify-center gap-1 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-navy">
-              <X className="size-4" /> Clear
+              <X className="size-4" /> Kosongkan
             </button>
           )}
         </div>
 
         {/* Summary */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          <StatCard label="Participants" icon={<Users className="size-4" />} value={<span className="tabular-nums">{total}</span>}
-            hint={filtersActive ? `of ${allRows.length} total` : "Total submissions"} />
-          <StatCard label="Last 24 hours" icon={<TrendingUp className="size-4" />} value={<span className="tabular-nums">{last24h}</span>} hint="New submissions" />
-          <StatCard label="New to Claude" icon={<Sparkles className="size-4" />}
+          <StatCard label="Peserta" icon={<Users className="size-4" />} value={<span className="tabular-nums">{total}</span>}
+            hint={filtersActive ? `daripada ${allRows.length} kesemuanya` : "Jumlah penghantaran"} />
+          <StatCard label="24 jam lepas" icon={<TrendingUp className="size-4" />} value={<span className="tabular-nums">{last24h}</span>} hint="Penghantaran baharu" />
+          <StatCard label="Baharu dengan Claude" icon={<Sparkles className="size-4" />}
             value={<span className="tabular-nums">{total ? Math.round((newToClaude / total) * 100) : 0}%</span>}
-            hint={`${newToClaude} never used Claude`} />
-          <StatCard label="Top occupation" icon={<FileText className="size-4" />} value={<span className="text-lg sm:text-xl" title={topOccupation?.label}>{topOccupation?.count ? topOccupation.label : "—"}</span>}
-            hint={topOccupation?.count ? `${topOccupation.count} participants` : "No data"} />
+            hint={`${newToClaude} belum pernah guna Claude`} />
+          <StatCard label="Pekerjaan teratas" icon={<FileText className="size-4" />} value={<span className="text-lg sm:text-xl" title={topOccupation?.label}>{topOccupation?.count ? topOccupation.label : "—"}</span>}
+            hint={topOccupation?.count ? `${topOccupation.count} peserta` : "Tiada data"} />
         </div>
 
         {/* Charts */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <BarChart title="Discovery sources" subtitle="Where participants first heard about Claude" data={countBy(filtered, (p) => p.discovery_source, DISCOVERY_SOURCES)} total={total} />
-          <BarChart title="Claude experience level" data={countBy(filtered, (p) => p.claude_experience, EXPERIENCE_LEVELS, { sort: false })} total={total} />
-          <BarChart title="Learning goals" subtitle="Why participants want to learn Claude · multiple answers" data={countBy(filtered, (p) => p.learning_purposes, LEARNING_PURPOSES)} total={total} multi />
-          <BarChart title="Biggest challenges" data={countBy(filtered, (p) => p.current_challenge, CHALLENGES)} total={total} />
-          <BarChart title="Class expectations" data={countBy(filtered, (p) => p.class_expectations, EXPECTATIONS)} total={total} multi />
-          <BarChart title="AI tools used" data={countBy(filtered, (p) => p.ai_tools_used, AI_TOOLS)} total={total} multi />
-          <BarChart title="Occupation" data={countBy(filtered, (p) => p.occupation, OCCUPATIONS)} total={total} />
-          <BarChart title="AI usage frequency" data={countBy(filtered, (p) => p.ai_usage_frequency, USAGE_FREQUENCIES, { sort: false })} total={total} />
+          <BarChart title="Sumber maklumat" subtitle="Di mana peserta mula-mula mendengar tentang Claude" data={countBy(filtered, (p) => p.discovery_source, DISCOVERY_SOURCES)} total={total} />
+          <BarChart title="Tahap pengalaman Claude" data={countBy(filtered, (p) => p.claude_experience, EXPERIENCE_LEVELS, { sort: false })} total={total} />
+          <BarChart title="Matlamat pembelajaran" subtitle="Sebab peserta ingin belajar Claude · boleh pilih lebih daripada satu" data={countBy(filtered, (p) => p.learning_purposes, LEARNING_PURPOSES)} total={total} multi />
+          <BarChart title="Cabaran terbesar" data={countBy(filtered, (p) => p.current_challenge, CHALLENGES)} total={total} />
+          <BarChart title="Harapan terhadap kelas" data={countBy(filtered, (p) => p.class_expectations, EXPECTATIONS)} total={total} multi />
+          <BarChart title="Alat AI yang digunakan" data={countBy(filtered, (p) => p.ai_tools_used, AI_TOOLS)} total={total} multi />
+          <BarChart title="Pekerjaan" data={countBy(filtered, (p) => p.occupation, OCCUPATIONS)} total={total} />
+          <BarChart title="Kekerapan penggunaan AI" data={countBy(filtered, (p) => p.ai_usage_frequency, USAGE_FREQUENCIES, { sort: false })} total={total} />
         </div>
 
         <ParticipantTable key={`${occupation}|${experience}|${query}`} rows={filtered} onSelect={setSelected} />
@@ -211,7 +211,7 @@ export function Dashboard() {
           const others = filtered.filter((p) => p.discovery_source === OTHER && p.discovery_source_other);
           return others.length > 0 ? (
             <p className="text-xs text-slate-500">
-              &ldquo;Other&rdquo; discovery sources: {Array.from(new Set(others.map(displaySource))).map((s) => s.slice(OTHER.length + 2)).join(", ")}
+              Sumber &ldquo;Lain-lain&rdquo;: {Array.from(new Set(others.map(displaySource))).map((s) => s.slice(OTHER.length + 2)).join(", ")}
             </p>
           ) : null;
         })()}
@@ -228,7 +228,7 @@ function Select({ label, value, onChange, options }: { label: string; value: str
       <span className="sr-only">{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}
         className={`w-full cursor-pointer rounded-xl border bg-slate-50/60 px-3 py-2.5 text-sm focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15 ${value ? "border-brand/50 text-navy" : "border-slate-200 text-slate-500"}`}>
-        <option value="">All · {label}</option>
+        <option value="">Semua · {label}</option>
         {options.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
     </label>
@@ -249,8 +249,8 @@ function ExportMenu({ onCSV, onXLSX, disabled }: { onCSV: () => void; onXLSX: ()
   const item = "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 hover:text-navy";
   return (
     <div ref={ref} className="relative">
-      <Button variant="brand" onClick={() => setOpen((o) => !o)} disabled={disabled} className="px-3.5 py-2" aria-label="Export" aria-haspopup="menu" aria-expanded={open}>
-        <Download className="size-4" /> <span className="hidden sm:inline">Export</span>
+      <Button variant="brand" onClick={() => setOpen((o) => !o)} disabled={disabled} className="px-3.5 py-2" aria-label="Eksport" aria-haspopup="menu" aria-expanded={open}>
+        <Download className="size-4" /> <span className="hidden sm:inline">Eksport</span>
       </Button>
       {open && (
         <div role="menu" className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl animate-fade-in">
@@ -260,7 +260,7 @@ function ExportMenu({ onCSV, onXLSX, disabled }: { onCSV: () => void; onXLSX: ()
           <button role="menuitem" className={item} onClick={() => { onCSV(); setOpen(false); }}>
             <FileText className="size-4 text-brand" /> CSV (.csv)
           </button>
-          <p className="px-3 pb-1 pt-1.5 text-[11px] text-slate-400">Exports the filtered list</p>
+          <p className="px-3 pb-1 pt-1.5 text-[11px] text-slate-400">Mengeksport senarai yang ditapis</p>
         </div>
       )}
     </div>

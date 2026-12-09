@@ -1,8 +1,6 @@
 -- Claude AI – Pre-Class Discovery: schema, security and admin access.
 -- Run in the Supabase SQL editor (or `supabase db push`).
 
-create extension if not exists pgcrypto;
-
 -- ---------------------------------------------------------------------------
 -- participants: one row per form submission
 -- ---------------------------------------------------------------------------
@@ -31,7 +29,7 @@ create index if not exists participants_experience_idx on public.participants (c
 
 -- The server clock is the only source of truth for submitted_at.
 create or replace function public.participants_set_submitted_at()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   new.submitted_at := now();
   return new;
@@ -52,14 +50,15 @@ create table if not exists public.admins (
 
 create or replace function public.is_admin()
 returns boolean
-language sql stable security definer
-set search_path = public
+language sql stable security invoker
+set search_path = ''
 as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
 
-revoke all on function public.is_admin() from public;
-grant execute on function public.is_admin() to anon, authenticated;
+-- Runs as the caller: the admins policy below lets a user see only their own row.
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security

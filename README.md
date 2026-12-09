@@ -53,7 +53,7 @@ Import the repo, add the two `NEXT_PUBLIC_SUPABASE_*` env vars, and deploy. Shar
 | Signed-in non-admin | INSERT; SELECT returns 0 rows (RLS) | own row only |
 | Signed-in admin (`public.admins`) | INSERT + SELECT all rows | own row only |
 
-- RLS is enabled on both tables. Reads go through `public.is_admin()` (security definer).
+- RLS is enabled on both tables. Reads go through `public.is_admin()`, which runs with the caller's own permissions.
 - `submitted_at` is always set by a database trigger, so clients can't backdate it.
 - CHECK constraints cap text lengths and array sizes at the database level.
 - `/admin/*` is guarded by `src/proxy.ts` (Next 16's renamed middleware), which redirects signed-out users to the login page. RLS is the real enforcement.

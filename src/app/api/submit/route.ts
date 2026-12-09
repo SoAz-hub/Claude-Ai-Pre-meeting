@@ -20,14 +20,14 @@ function rateLimited(ip: string) {
 export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) {
-    return NextResponse.json({ ok: false, error: "Too many submissions. Please try again in a few minutes." }, { status: 429 });
+    return NextResponse.json({ ok: false, error: "Terlalu banyak penghantaran. Sila cuba lagi dalam beberapa minit." }, { status: 429 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Permintaan tidak sah." }, { status: 400 });
   }
 
   const parsed = submissionSchema.safeParse(body);
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       const key = String(issue.path[0] ?? "form");
       fieldErrors[key] ??= issue.message;
     }
-    return NextResponse.json({ ok: false, error: "Please check your answers.", fieldErrors }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Sila semak jawapan anda.", fieldErrors }, { status: 400 });
   }
 
   if (!isSupabaseConfigured) {
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
       console.info("[demo mode] Submission validated but not stored:", parsed.data.nickname);
       return NextResponse.json({ ok: true, demo: true });
     }
-    return NextResponse.json({ ok: false, error: "The form is not available right now. Please contact the organizer." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: "Borang tidak tersedia buat masa ini. Sila hubungi penganjur." }, { status: 503 });
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     // Same submission_id sent twice (double click, retry after timeout): already stored.
     if (error.code === "23505") return NextResponse.json({ ok: true, duplicate: true });
     console.error("Supabase insert failed:", error.code, error.message);
-    return NextResponse.json({ ok: false, error: "We couldn't save your responses. Please try again." }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "Jawapan anda tidak dapat disimpan. Sila cuba lagi." }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
 }

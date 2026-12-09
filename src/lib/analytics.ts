@@ -1,3 +1,4 @@
+import { OTHER } from "./questions";
 import type { Participant } from "./schema";
 
 export interface Count { label: string; count: number; pct: number }
@@ -24,11 +25,11 @@ export function countBy(
 }
 
 export function displayOccupation(p: Participant) {
-  return p.occupation === "Other" && p.occupation_other ? `Other: ${p.occupation_other}` : p.occupation;
+  return p.occupation === OTHER && p.occupation_other ? `${OTHER}: ${p.occupation_other}` : p.occupation;
 }
 
 export function displaySource(p: Participant) {
-  return p.discovery_source === "Other" && p.discovery_source_other ? `Other: ${p.discovery_source_other}` : p.discovery_source;
+  return p.discovery_source === OTHER && p.discovery_source_other ? `${OTHER}: ${p.discovery_source_other}` : p.discovery_source;
 }
 
 export function formatDateTime(iso: string) {

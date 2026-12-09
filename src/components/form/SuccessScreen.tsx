@@ -9,24 +9,24 @@ export function SuccessScreen({ name, demo, onReset }: { name?: string; demo?: b
         <path className="check-mark" d="M17 29l7 7 15-15" fill="none" stroke="#3769B5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <h1 className="mt-8 text-3xl font-bold tracking-tight text-navy sm:text-4xl animate-fade-up [animation-delay:500ms]">
-        You&apos;re All Set{name ? `, ${name}` : ""}!
+        Semuanya Sudah Siap{name ? `, ${name}` : ""}!
       </h1>
       <p className="mt-4 text-base leading-relaxed text-slate-600 animate-fade-up [animation-delay:600ms]">
-        Thank you for taking the time to share your information. Your responses have been successfully recorded.
+        Terima kasih kerana meluangkan masa untuk berkongsi maklumat anda. Jawapan anda telah berjaya direkodkan.
       </p>
       <div className="mt-8 inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-medium text-navy shadow-sm animate-fade-up [animation-delay:700ms]">
         <CalendarCheck className="size-5 text-brand" aria-hidden />
-        See you at the Claude AI learning session!
+        Jumpa anda di sesi pembelajaran Claude AI!
       </div>
       {demo && (
         <p className="mt-6 text-xs text-amber-700 animate-fade-in">
-          Demo mode: Supabase is not configured, so this response was validated but not stored.
+          Mod demo: Supabase belum dikonfigurasi, jadi jawapan ini disemak tetapi tidak disimpan.
         </p>
       )}
       <p className="mt-10 text-xs text-slate-400 animate-fade-in [animation-delay:900ms]">
-        Sharing this device?{" "}
+        Berkongsi peranti ini?{" "}
         <button onClick={onReset} className="font-medium text-slate-500 underline-offset-4 hover:text-brand hover:underline">
-          Start a new response
+          Mulakan jawapan baharu
         </button>
       </p>
     </div>

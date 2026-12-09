@@ -1,7 +1,7 @@
 import type { Participant } from "./schema";
 import {
   AI_TOOLS, CHALLENGES, DISCOVERY_SOURCES, EXPECTATIONS, EXPERIENCE_LEVELS,
-  LEARNING_PURPOSES, NEVER_USED_AI, OCCUPATIONS, USAGE_FREQUENCIES,
+  LEARNING_PURPOSES, NEVER_USED_AI, OCCUPATIONS, OTHER, USAGE_FREQUENCIES,
 } from "./questions";
 
 // Deterministic PRNG so demo data is stable between renders.
@@ -39,9 +39,9 @@ export function generateSampleParticipants(count = 46): Participant[] {
       id: `00000000-0000-4000-8000-${String(i).padStart(12, "0")}`,
       nickname: NAMES[i % NAMES.length] + (i >= NAMES.length ? ` ${i}` : ""),
       occupation,
-      occupation_other: occupation === "Other" ? "Researcher" : null,
+      occupation_other: occupation === OTHER ? "Penyelidik" : null,
       discovery_source: discovery,
-      discovery_source_other: discovery === "Other" ? "LinkedIn" : null,
+      discovery_source_other: discovery === OTHER ? "LinkedIn" : null,
       claude_experience: pick(EXPERIENCE_LEVELS, 1.3),
       ai_tools_used: tools,
       ai_usage_frequency: tools[0] === NEVER_USED_AI ? "Never" : pick(USAGE_FREQUENCIES.slice(0, 4), 1.2),

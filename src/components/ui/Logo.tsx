@@ -6,7 +6,7 @@ export function Logo({ className = "" }: { className?: string }) {
           <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" />
         </svg>
       </span>
-      <span className="text-sm font-semibold tracking-tight text-navy">Claude AI <span className="text-slate-400 font-medium">· Discovery</span></span>
+      <span className="text-sm font-semibold tracking-tight text-navy">Claude AI <span className="text-slate-400 font-medium">· Pra-Kelas</span></span>
     </div>
   );
 }

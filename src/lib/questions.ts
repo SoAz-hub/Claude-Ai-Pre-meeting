@@ -38,16 +38,19 @@ export interface Section {
   questions: Question[];
 }
 
+export const OTHER = "Lain-lain";
+export const OTHER_PURPOSE = "Lain-lain.";
+
 export const OCCUPATIONS = [
-  "Student",
-  "Teacher / Educator",
-  "Government employee",
-  "Private-sector employee",
-  "Entrepreneur / Business owner",
-  "Freelancer",
-  "Homemaker",
-  "Job seeker",
-  "Other",
+  "Pelajar",
+  "Guru / Pendidik",
+  "Penjawat awam",
+  "Pekerja sektor swasta",
+  "Usahawan / Pemilik perniagaan",
+  "Pekerja bebas (freelancer)",
+  "Suri rumah",
+  "Pencari kerja",
+  OTHER,
 ] as const;
 
 export const DISCOVERY_SOURCES = [
@@ -56,20 +59,20 @@ export const DISCOVERY_SOURCES = [
   "Instagram",
   "YouTube",
   "Telegram / WhatsApp",
-  "Friends / Contacts",
-  "Programs / Classes / Seminars",
-  "Other",
+  "Rakan / Kenalan",
+  "Program / Kelas / Seminar",
+  OTHER,
 ] as const;
 
 export const EXPERIENCE_LEVELS = [
-  "This is my first time hearing about it.",
-  "I've heard of it but never used it.",
-  "I've tried it a few times.",
-  "I use Claude regularly.",
-  "I have experience with Claude Code.",
+  "Ini kali pertama saya mendengar tentangnya.",
+  "Saya pernah dengar tetapi belum pernah menggunakannya.",
+  "Saya pernah mencubanya beberapa kali.",
+  "Saya menggunakan Claude secara kerap.",
+  "Saya mempunyai pengalaman menggunakan Claude Code.",
 ] as const;
 
-export const NEVER_USED_AI = "I have never used AI tools.";
+export const NEVER_USED_AI = "Saya tidak pernah menggunakan alat AI.";
 export const AI_TOOLS = [
   "Claude AI",
   "Claude Code",
@@ -77,119 +80,121 @@ export const AI_TOOLS = [
   "Gemini",
   "Perplexity",
   "Microsoft Copilot",
-  "Other AI tools",
+  "Alat AI lain",
   NEVER_USED_AI,
 ] as const;
 
 export const USAGE_FREQUENCIES = [
-  "Daily",
-  "Several times a week",
-  "Occasionally",
-  "Rarely",
-  "Never",
+  "Setiap hari",
+  "Beberapa kali seminggu",
+  "Sekali-sekala",
+  "Jarang",
+  "Tidak pernah",
 ] as const;
 
 export const LEARNING_PURPOSES = [
-  "Improve work productivity.",
-  "Assist with academic tasks.",
-  "Build websites or systems.",
-  "Learn coding and programming.",
-  "Grow a business / Generate income.",
-  "Create content and marketing materials.",
-  "Automate tasks and workflows.",
-  "Build AI-powered applications.",
-  "Understand AI technology better.",
-  "Other.",
+  "Meningkatkan produktiviti kerja.",
+  "Membantu tugasan akademik.",
+  "Membina laman web atau sistem.",
+  "Belajar pengekodan dan pengaturcaraan.",
+  "Mengembangkan perniagaan / Menjana pendapatan.",
+  "Menghasilkan kandungan dan bahan pemasaran.",
+  "Mengautomasikan tugasan dan aliran kerja.",
+  "Membina aplikasi berkuasa AI.",
+  "Memahami teknologi AI dengan lebih baik.",
+  OTHER_PURPOSE,
 ] as const;
 
 export const CHALLENGES = [
-  "I don't know how to use Claude properly.",
-  "I struggle to write effective prompts.",
-  "I don't understand the different AI models and features.",
-  "AI responses often don't match my expectations.",
-  "I don't know how to apply AI to real-world tasks.",
-  "I face technical or usage difficulties.",
-  "I have no major difficulties but want to improve.",
-  "I have never used AI before.",
+  "Saya tidak tahu cara menggunakan Claude dengan betul.",
+  "Saya sukar menulis prompt yang berkesan.",
+  "Saya tidak memahami model dan ciri AI yang berbeza.",
+  "Jawapan AI selalunya tidak seperti yang saya jangkakan.",
+  "Saya tidak tahu cara mengaplikasikan AI dalam tugasan sebenar.",
+  "Saya menghadapi masalah teknikal atau penggunaan.",
+  "Saya tiada masalah besar tetapi ingin meningkatkan kemahiran.",
+  "Saya tidak pernah menggunakan AI sebelum ini.",
 ] as const;
 
 export const EXPECTATIONS = [
-  "Understand Claude AI fundamentals.",
-  "Learn effective prompting techniques.",
-  "Understand Claude models and features.",
-  "Learn how to use Claude Code.",
-  "Build practical real-world projects.",
-  "Learn AI automation.",
-  "Discover more effective Claude workflows.",
-  "Get guidance and ask questions.",
+  "Memahami asas Claude AI.",
+  "Mempelajari teknik prompt yang berkesan.",
+  "Memahami model dan ciri Claude.",
+  "Belajar cara menggunakan Claude Code.",
+  "Membina projek praktikal dunia sebenar.",
+  "Belajar automasi AI.",
+  "Menemui aliran kerja Claude yang lebih berkesan.",
+  "Mendapatkan bimbingan dan bertanya soalan.",
 ] as const;
+
+const PICK_ALL = "Pilih semua yang berkaitan.";
 
 export const SECTIONS: Section[] = [
   {
     id: "about",
     step: 1,
-    title: "About You",
-    description: "A little introduction so we know who's joining.",
+    title: "Tentang Anda",
+    description: "Sedikit pengenalan supaya kami kenal siapa yang akan hadir.",
     questions: [
-      { id: "nickname", number: 1, label: "What should we call you?", type: "short", required: true, placeholder: "Your name or nickname", maxLength: 80 },
-      { id: "occupation", number: 2, label: "What is your current occupation or field?", type: "single", required: true, options: OCCUPATIONS, otherOption: "Other", otherKey: "occupation_other" },
+      { id: "nickname", number: 1, label: "Apakah nama panggilan anda?", type: "short", required: true, placeholder: "Nama atau nama panggilan anda", maxLength: 80 },
+      { id: "occupation", number: 2, label: "Apakah pekerjaan atau bidang anda sekarang?", type: "single", required: true, options: OCCUPATIONS, otherOption: OTHER, otherKey: "occupation_other" },
     ],
   },
   {
     id: "discovery",
     step: 2,
-    title: "Discovering Claude AI",
-    description: "Help us understand how people find Claude.",
+    title: "Mengenali Claude AI",
+    description: "Bantu kami memahami bagaimana orang mengetahui tentang Claude.",
     questions: [
-      { id: "discovery_source", number: 3, label: "Where did you first hear about Claude AI?", type: "single", required: true, options: DISCOVERY_SOURCES, otherOption: "Other", otherKey: "discovery_source_other" },
+      { id: "discovery_source", number: 3, label: "Di manakah anda mula-mula mendengar tentang Claude AI?", type: "single", required: true, options: DISCOVERY_SOURCES, otherOption: OTHER, otherKey: "discovery_source_other" },
     ],
   },
   {
     id: "experience",
     step: 3,
-    title: "Your AI Experience",
-    description: "No right or wrong answers — every starting point is welcome.",
+    title: "Pengalaman AI Anda",
+    description: "Tiada jawapan betul atau salah — semua tahap dialu-alukan.",
     questions: [
-      { id: "claude_experience", number: 4, label: "How familiar are you with Claude AI?", type: "single", required: true, options: EXPERIENCE_LEVELS },
-      { id: "ai_tools_used", number: 5, label: "Which of these AI tools have you used?", helper: "Select all that apply.", type: "multi", required: true, options: AI_TOOLS, exclusiveOption: NEVER_USED_AI },
-      { id: "ai_usage_frequency", number: 6, label: "How often do you use AI?", type: "single", required: true, options: USAGE_FREQUENCIES },
+      { id: "claude_experience", number: 4, label: "Sejauh manakah anda biasa dengan Claude AI?", type: "single", required: true, options: EXPERIENCE_LEVELS },
+      { id: "ai_tools_used", number: 5, label: "Alat AI manakah yang pernah anda gunakan?", helper: PICK_ALL, type: "multi", required: true, options: AI_TOOLS, exclusiveOption: NEVER_USED_AI },
+      { id: "ai_usage_frequency", number: 6, label: "Berapa kerap anda menggunakan AI?", type: "single", required: true, options: USAGE_FREQUENCIES },
     ],
   },
   {
     id: "goals",
     step: 4,
-    title: "Learning Goals",
-    description: "What would make this session worth your time?",
+    title: "Matlamat Pembelajaran",
+    description: "Apa yang menjadikan sesi ini berbaloi untuk anda?",
     questions: [
-      { id: "learning_purposes", number: 7, label: "Why do you want to learn Claude AI?", helper: "Select all that apply.", type: "multi", required: true, options: LEARNING_PURPOSES, otherOption: "Other.", otherKey: "learning_purposes_other" },
-      { id: "learning_goal", number: 8, label: "What is the main thing you want to achieve after learning Claude AI?", type: "long", required: true, placeholder: "Example: I want to build my own website using Claude Code...", maxLength: 1500 },
+      { id: "learning_purposes", number: 7, label: "Mengapa anda ingin belajar Claude AI?", helper: PICK_ALL, type: "multi", required: true, options: LEARNING_PURPOSES, otherOption: OTHER_PURPOSE, otherKey: "learning_purposes_other" },
+      { id: "learning_goal", number: 8, label: "Apakah perkara utama yang ingin anda capai selepas belajar Claude AI?", type: "long", required: true, placeholder: "Contoh: Saya ingin membina laman web sendiri menggunakan Claude Code...", maxLength: 1500 },
     ],
   },
   {
     id: "challenges",
     step: 5,
-    title: "Current Challenges",
-    description: "Knowing where you get stuck helps us focus the session.",
+    title: "Cabaran Semasa",
+    description: "Mengetahui di mana anda tersekat membantu kami memfokuskan sesi.",
     questions: [
-      { id: "current_challenge", number: 9, label: "What is your biggest challenge when using AI?", type: "single", required: true, options: CHALLENGES },
+      { id: "current_challenge", number: 9, label: "Apakah cabaran terbesar anda semasa menggunakan AI?", type: "single", required: true, options: CHALLENGES },
     ],
   },
   {
     id: "expectations",
     step: 6,
-    title: "Class Expectations",
-    description: "Tell us what you'd like to walk away with.",
+    title: "Harapan Terhadap Kelas",
+    description: "Beritahu kami apa yang anda ingin bawa pulang daripada kelas ini.",
     questions: [
-      { id: "class_expectations", number: 10, label: "What do you hope to gain from this class?", helper: "Select all that apply.", type: "multi", required: true, options: EXPECTATIONS },
+      { id: "class_expectations", number: 10, label: "Apakah yang anda harap perolehi daripada kelas ini?", helper: PICK_ALL, type: "multi", required: true, options: EXPECTATIONS },
     ],
   },
   {
     id: "additional",
     step: 7,
-    title: "Additional Information",
-    description: "Anything else on your mind? This one's optional.",
+    title: "Maklumat Tambahan",
+    description: "Ada apa-apa lagi? Soalan ini tidak wajib.",
     questions: [
-      { id: "additional_questions", number: 11, label: "Is there anything specific you would like the instructor to cover?", type: "long", required: false, placeholder: "Share any topics, questions or skills you'd like to explore.", maxLength: 1500 },
+      { id: "additional_questions", number: 11, label: "Adakah topik khusus yang anda mahu tenaga pengajar terangkan?", type: "long", required: false, placeholder: "Kongsi sebarang topik, soalan atau kemahiran yang anda ingin terokai.", maxLength: 1500 },
     ],
   },
 ];

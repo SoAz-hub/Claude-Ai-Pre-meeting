@@ -104,17 +104,17 @@ export function FormWizard({ answers, step, setStep, update, onSubmit, onExit }:
       {/* Progress */}
       <div className="mb-6 sm:mb-8">
         <div className="mb-2.5 flex items-center justify-between text-xs font-medium">
-          <span className="text-brand">Step {step + 1} of {SECTIONS.length}</span>
-          <span className="tabular-nums text-slate-500">{Math.round(progress)}% complete</span>
+          <span className="text-brand">Langkah {step + 1} daripada {SECTIONS.length}</span>
+          <span className="tabular-nums text-slate-500">{Math.round(progress)}% selesai</span>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-slate-200/80" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Form progress">
+        <div className="h-1.5 overflow-hidden rounded-full bg-slate-200/80" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Kemajuan borang">
           <div className="h-full rounded-full bg-gradient-to-r from-brand to-navy transition-[width] duration-500 ease-out" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
       <div className="rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-xl shadow-navy/[0.04] backdrop-blur sm:p-9">
         <div key={step} className={direction === "forward" ? "animate-slide-in-right" : "animate-slide-in-left"}>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Section {section.step}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Bahagian {section.step}</p>
           <h2 ref={headingRef} tabIndex={-1} className="mt-1.5 text-2xl font-bold tracking-tight text-navy outline-none sm:text-[28px]">
             {section.title}
           </h2>
@@ -131,23 +131,23 @@ export function FormWizard({ answers, step, setStep, update, onSubmit, onExit }:
           <div role="alert" className="mt-8 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 animate-fade-in">
             <AlertCircle className="mt-0.5 size-4.5 shrink-0" aria-hidden />
             <div>
-              <p className="font-semibold">Submission failed</p>
-              <p className="mt-0.5">{submitError} Your answers are saved on this device.</p>
+              <p className="font-semibold">Penghantaran gagal</p>
+              <p className="mt-0.5">{submitError} Jawapan anda masih tersimpan pada peranti ini.</p>
             </div>
           </div>
         )}
 
         <div className="mt-10 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <Button variant="ghost" onClick={goBack} disabled={submitting}>
-            <ArrowLeft className="size-4" aria-hidden /> {step === 0 ? "Back to intro" : "Previous"}
+            <ArrowLeft className="size-4" aria-hidden /> {step === 0 ? "Kembali ke pengenalan" : "Sebelumnya"}
           </Button>
           {isLast ? (
             <Button variant="brand" onClick={submit} loading={submitting} className="sm:min-w-40">
-              {submitting ? "Submitting…" : <>Submit <Send className="size-4" aria-hidden /></>}
+              {submitting ? "Menghantar…" : <>Hantar <Send className="size-4" aria-hidden /></>}
             </Button>
           ) : (
             <Button onClick={goNext} className="sm:min-w-36">
-              Next <ArrowRight className="size-4" aria-hidden />
+              Seterusnya <ArrowRight className="size-4" aria-hidden />
             </Button>
           )}
         </div>
@@ -179,8 +179,8 @@ function QuestionBlock({
           <span className="text-[17px] font-semibold leading-snug text-navy">
             {q.label}
             {q.required
-              ? <span className="ml-1 text-brand" aria-label="required">*</span>
-              : <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-[11px] font-medium text-slate-500">Optional</span>}
+              ? <span className="ml-1 text-brand" aria-label="wajib">*</span>
+              : <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-[11px] font-medium text-slate-500">Tidak wajib</span>}
           </span>
         </span>
         {q.helper && <span className="mt-1 block pl-9 text-sm text-slate-500">{q.helper}</span>}
@@ -207,11 +207,11 @@ function QuestionBlock({
                 <div className={`animate-fade-up ${columns === 2 ? "sm:col-span-2" : ""}`}>
                   <TextInput
                     id={q.otherKey}
-                    ariaLabel="Please specify"
+                    ariaLabel="Sila nyatakan"
                     autoFocus
                     value={answers[q.otherKey]}
                     onChange={(v) => set(q.otherKey!, v)}
-                    placeholder={q.type === "single" ? "Please specify…" : "Tell us more (optional)…"}
+                    placeholder={q.type === "single" ? "Sila nyatakan…" : "Ceritakan lebih lanjut (tidak wajib)…"}
                     error={errors[q.otherKey]}
                     maxLength={q.otherKey === "learning_purposes_other" ? 200 : 120}
                     onEnter={onEnter}

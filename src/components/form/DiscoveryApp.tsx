@@ -8,7 +8,7 @@ import { EMPTY_ANSWERS, type Answers, type Errors } from "./types";
 
 type Stage = "boot" | "intro" | "form" | "success";
 
-const DRAFT_KEY = "cad:draft:v1";
+const DRAFT_KEY = "cad:draft:v2-ms";
 const SUBMITTED_KEY = "cad:submitted:v1";
 
 interface Draft { answers: Answers; step: number; submissionId: string }
@@ -73,11 +73,11 @@ export function DiscoveryApp() {
         body: JSON.stringify({ ...answers, submission_id: submissionId, website: "" }),
       });
     } catch {
-      return { error: "We couldn't reach the server. Check your connection and try again." };
+      return { error: "Tidak dapat menghubungi pelayan. Semak sambungan internet anda dan cuba lagi." };
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      return { fieldErrors: data.fieldErrors, error: data.error ?? "Something went wrong. Please try again." };
+      return { fieldErrors: data.fieldErrors, error: data.error ?? "Sesuatu tidak kena. Sila cuba lagi." };
     }
     const result = { name: answers.nickname.trim(), demo: Boolean(data.demo) };
     try {
@@ -106,7 +106,7 @@ export function DiscoveryApp() {
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
         <Logo />
         {stage === "form" && (
-          <span className="hidden text-xs font-medium text-slate-400 sm:block">Progress saved automatically</span>
+          <span className="hidden text-xs font-medium text-slate-400 sm:block">Kemajuan disimpan secara automatik</span>
         )}
       </header>
 
@@ -120,7 +120,7 @@ export function DiscoveryApp() {
       </main>
 
       <footer className="relative z-10 pb-6 text-center text-xs text-slate-400">
-        Claude AI Learning Session · Pre-Class Discovery
+        Sesi Pembelajaran Claude AI · Penerokaan Pra-Kelas
       </footer>
     </div>
   );

@@ -9,7 +9,7 @@ import { Logo } from "@/components/ui/Logo";
 import { countBy, displaySource } from "@/lib/analytics";
 import { download, toCSV, toXLSX } from "@/lib/export";
 import {
-  AI_TOOLS, CHALLENGES, DISCOVERY_SOURCES, EXPECTATIONS, EXPERIENCE_LEVELS, LEARNING_PURPOSES, OCCUPATIONS, USAGE_FREQUENCIES,
+  AI_TOOLS, CHALLENGES, DISCOVERY_SOURCES, EXPECTATIONS, EXPERIENCE_LEVELS, LEARNING_PURPOSES, OCCUPATIONS, OTHER, USAGE_FREQUENCIES,
 } from "@/lib/questions";
 import { generateSampleParticipants } from "@/lib/sample-data";
 import type { Participant } from "@/lib/schema";
@@ -208,10 +208,10 @@ export function Dashboard() {
         <ParticipantTable key={`${occupation}|${experience}|${query}`} rows={filtered} onSelect={setSelected} />
 
         {(() => {
-          const others = filtered.filter((p) => p.discovery_source === "Other" && p.discovery_source_other);
+          const others = filtered.filter((p) => p.discovery_source === OTHER && p.discovery_source_other);
           return others.length > 0 ? (
             <p className="text-xs text-slate-500">
-              &ldquo;Other&rdquo; discovery sources: {Array.from(new Set(others.map(displaySource))).map((s) => s.replace(/^Other: /, "")).join(", ")}
+              &ldquo;Other&rdquo; discovery sources: {Array.from(new Set(others.map(displaySource))).map((s) => s.slice(OTHER.length + 2)).join(", ")}
             </p>
           ) : null;
         })()}
